@@ -1,87 +1,1475 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CinePhile Vault | Movie Reviews and Deep Dives</title>
+    <title>CinePulse | In-Depth Film Critiques, Analysis & Cinema Community</title>
+    <meta name="description" content="CinePulse offers original, in-depth cinema critiques, speculative film analysis, public domain retrospectives, and an interactive community for movie lovers.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Playfair Display for Editorial Feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Crisp Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google AdSense Auto-Ads Placeholder Script Structure (Replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
+    <!--
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    -->
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cineRed: '#E50914',
+                        cineDark: '#0F1014',
+                        cineCard: '#181920',
+                        cineBorder: '#2A2C37'
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; margin: 0; padding: 0; background-color: #141414; color: #e5e5e5; line-height: 1.6; }
-        header { background-color: #000; padding: 2rem 1rem; text-align: center; border-bottom: 2px solid #e50914; }
-        header h1 { margin: 0; color: #e50914; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 2px; }
-        nav { background-color: #1f1f1f; display: flex; justify-content: center; position: sticky; top: 0; z-index: 100; }
-        nav a { color: #fff; padding: 1rem 1.5rem; text-decoration: none; font-weight: bold; }
-        nav a:hover { background-color: #e50914; }
-        .container { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
-        article { background-color: #1f1f1f; margin-bottom: 40px; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        .movie-header { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
-        .placeholder-img { background-color: #333; width: 200px; height: 300px; display: flex; align-items: center; justify-content: center; color: #777; font-weight: bold; border-radius: 4px; flex-shrink: 0; }
-        .movie-info h2 { margin: 0 0 10px 0; color: #fff; font-size: 2rem; }
-        .meta-tags { font-size: 0.9rem; color: #b3b3b3; margin-bottom: 15px; }
-        .meta-tags span { margin-right: 15px; background: #333; padding: 3px 8px; border-radius: 4px; }
-        .synopsis { font-size: 1.1rem; margin-bottom: 20px; border-left: 3px solid #e50914; padding-left: 15px; }
-        .review-body h3 { color: #e50914; border-bottom: 1px solid #333; padding-bottom: 5px; }
-        footer { text-align: center; padding: 40px; color: #777; font-size: 0.9rem; border-top: 1px solid #333; }
+        /* Custom Scrollbar for Editorial Polish */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F1014;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2C37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E50914;
+        }
+        /* Hide scrollbar on horizontal genre nav for mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Subtle Heart Pop Animation */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: heartPop 0.3s ease-out;
+        }
     </style>
 </head>
-<body>
+<body class="bg-cineDark text-slate-200 font-sans antialiased selection:bg-cineRed selection:text-white">
 
-<header>
-    <h1>CinePhile Vault</h1>
-</header>
+    <!-- Toast Notification Container (Replaces alert() per system standards) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-<nav>
-    <a href="#">Home</a>
-    <a href="#">Reviews</a>
-    <a href="#">Analysis</a>
-    <a href="#">Genre Deep Dives</a>
-    <a href="#">About</a>
-</nav>
-
-<div class="container">
-    <article>
-        <div class="movie-header">
-            <div class="placeholder-img">Movie Poster</div>
-            <div class="movie-info">
-                <h2>The Silent Cosmos (2026)</h2>
-                <div class="meta-tags">
-                    <span>Director: Elena Vance</span>
-                    <span>Runtime: 142 mins</span>
-                    <span>Genre: Sci-Fi / Drama</span>
-                </div>
-                <p class="synopsis">A deep-space salvage crew discovers an derelict vessel broadcasting a signal that defies the known laws of physics, forcing them to question their own reality.</p>
+    <!-- Top Editorial Utility Bar -->
+    <div class="bg-black/80 border-b border-cineBorder text-xs text-slate-400 py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="text-cineRed font-semibold uppercase tracking-wider flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-cineRed animate-pulse"></span>
+                    Editorial Edition • Nov 2026
+                </span>
+                <span class="hidden sm:inline">|</span>
+                <span class="hidden sm:inline">100% Original Film Criticism & Public Domain Archives</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="openPolicyModal('about')" class="hover:text-white transition">About Us</button>
+                <button onclick="openPolicyModal('privacy')" class="hover:text-white transition">Privacy Policy</button>
+                <button onclick="openPolicyModal('terms')" class="hover:text-white transition">Terms</button>
+                <button onclick="openPolicyModal('contact')" class="hover:text-white transition">Contact</button>
             </div>
         </div>
-        <div class="review-body">
-            <h3>Critical Analysis</h3>
-            <p>Director Elena Vance returns with a masterclass in atmospheric tension. Unlike contemporary sci-fi blockbusters that rely heavily on rapid-fire editing and sensory overload, <em>The Silent Cosmos</em> takes a deliberate, meditative approach to cosmic horror. The cinematography utilizes vast, oppressive negative space to emphasize the isolation of the crew.</p>
-            <p>The narrative strength lies not in its technological exposition, but in the psychological unraveling of its protagonists. Performances are understated yet powerful, anchoring high-concept theoretical physics in raw human emotion. It is a triumphant addition to philosophical science fiction, though its slow burn may test the patience of viewers seeking traditional action beats.</p>
-        </div>
-    </article>
+    </div>
 
-    <article>
-        <div class="movie-header">
-            <div class="placeholder-img">Movie Poster</div>
-            <div class="movie-info">
-                <h2>Chronicles of the Savannah (2025)</h2>
-                <div class="meta-tags">
-                    <span>Director: Jomo Onyango</span>
-                    <span>Runtime: 115 mins</span>
-                    <span>Genre: Historical Drama</span>
+    <!-- Main Sticky Header & Rich Navigation -->
+    <header class="sticky top-0 z-40 bg-cineDark/95 backdrop-blur-md border-b border-cineBorder shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Row: Brand, Search, View Toggles -->
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <!-- Logo -->
+                <div class="flex items-center justify-between">
+                    <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cineRed to-rose-800 flex items-center justify-center text-white shadow-lg shadow-cineRed/25 group-hover:scale-105 transition">
+                            <i class="fa-solid fa-film text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl font-bold tracking-tight text-white">Cine<span class="text-cineRed">Pulse</span></span>
+                            <p class="text-[11px] text-slate-400 tracking-widest uppercase -mt-1">Critical Cinema Journal</p>
+                        </div>
+                    </a>
+
+                    <!-- Mobile Quick Action -->
+                    <button onclick="openPolicyModal('about')" class="md:hidden text-xs bg-cineCard border border-cineBorder px-3 py-2 rounded-lg text-slate-300">
+                        Editorial Guidelines
+                    </button>
                 </div>
-                <p class="synopsis">An epic retelling of the unsung trade networks that connected East African interior kingdoms to global empires centuries ago.</p>
+
+                <!-- Search & Controls -->
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full md:w-auto">
+                    <!-- Search Bar -->
+                    <div class="relative flex-grow md:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Search titles, directors, themes..." 
+                            class="w-full bg-cineCard border border-cineBorder focus:border-cineRed rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none transition"
+                        >
+                    </div>
+
+                    <!-- Sort Selector -->
+                    <select 
+                        id="sort-select" 
+                        aria-label="Sort reviews"
+                        class="bg-cineCard border border-cineBorder focus:border-cineRed rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none cursor-pointer"
+                    >
+                        <option value="featured">Sort: Featured</option>
+                        <option value="rating-desc">Highest Rated</option>
+                        <option value="likes-desc">Most Liked</option>
+                        <option value="year-desc">Newest First</option>
+                        <option value="year-asc">Oldest Classics</option>
+                    </select>
+
+                    <!-- View Toggle (Editorial List vs Compact Grid) -->
+                    <div class="hidden sm:flex bg-cineCard border border-cineBorder rounded-xl p-1" role="group" aria-label="Layout toggle">
+                        <button id="view-list-btn" onclick="setViewMode('list')" title="Editorial Reading View" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-cineRed text-white transition">
+                            <i class="fa-solid fa-align-left"></i>
+                        </button>
+                        <button id="view-grid-btn" onclick="setViewMode('grid')" title="Grid Overview" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+                            <i class="fa-solid fa-grip"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Genre Navigation Bar -->
+            <nav aria-label="Film Genres" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 pt-1 border-t border-cineBorder/60">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1 shrink-0">Genres:</span>
+                <div id="genre-nav" class="flex items-center gap-2">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- AdSense Top Leaderboard Banner Slot (Compliant, clearly labeled container) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="bg-cineCard/60 border border-dashed border-cineBorder rounded-2xl p-4 text-center">
+            <span class="text-[10px] uppercase tracking-widest text-slate-500 block mb-1">Advertisement • Google AdSense Auto-Ads Leaderboard Slot</span>
+            <div class="min-h-[70px] flex items-center justify-center bg-cineDark/50 rounded-xl border border-cineBorder/50 px-4">
+                <!-- Insert <ins class="adsbygoogle" ...></ins> here once approved -->
+                <p class="text-xs text-slate-400">
+                    <i class="fa-solid fa-rectangle-ad text-cineRed mr-1.5"></i>
+                    Responsive Display Ad Unit (728x90 / Mobile Adaptive) — Automatically populated by Google Auto-Ads upon site approval.
+                </p>
             </div>
         </div>
-        <div class="review-body">
-            <h3>Historical Accuracy and Narrative Scope</h3>
-            <p><em>Chronicles of the Savannah</em> achieves a monumental task: bringing regional historical epic storytelling to the global stage with breathtaking authenticity. Director Jomo Onyango avoids the trap of romanticizing the past, presenting a complex web of diplomacy, trade, and cultural exchange.</p>
-            <p>The production design is nothing short of extraordinary, featuring meticulously reconstructed ancient architecture and historically accurate attire. Supported by a sweeping orchestral score incorporating traditional instrumentation, the film elevates local history into a universal story of ambition and resilience.</p>
+    </div>
+
+    <!-- Featured Hero Critique Banner -->
+    <section id="featured-hero" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-cineCard via-[#1E202B] to-cineCard border border-cineBorder p-6 sm:p-10 shadow-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cineRed/15 border border-cineRed/30 text-cineRed text-xs font-semibold">
+                        <i class="fa-solid fa-award"></i> Editor's Spotlight Critique
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+                        Speculative Cinema & The Return of Mythic Stakes: Analyzing <span class="text-cineRed">Avengers: Doomsday</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+                        As superhero cinema pivots away from sprawling multiverse fatigue toward grounded, character-driven operatic tragedy, we examine the narrative architecture, thematic weight, and ensemble dynamics shaping 2026's most anticipated blockbuster event.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button onclick="scrollToMovie(1)" class="bg-cineRed hover:bg-rose-700 text-white font-semibold px-6 py-3 rounded-xl text-sm transition shadow-lg shadow-cineRed/25 flex items-center gap-2">
+                            Read Full Critique <i class="fa-solid fa-arrow-down"></i>
+                        </button>
+                        <div class="flex items-center gap-3 text-xs text-slate-400">
+                            <span><i class="fa-regular fa-clock mr-1 text-cineRed"></i> 6 Min Read</span>
+                            <span>•</span>
+                            <span><i class="fa-solid fa-shield-halved mr-1 text-emerald-400"></i> 100% Original Editorial</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-4 bg-cineDark/80 border border-cineBorder rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between border-b border-cineBorder pb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Archive Overview</span>
+                        <span class="text-xs bg-emerald-500/10 text-emerald-400 px-2.5 py-0.5 rounded-full font-medium">20 Full Critiques</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="bg-cineCard p-3 rounded-xl border border-cineBorder/60">
+                            <div id="stat-total-reviews" class="text-2xl font-bold text-white">20</div>
+                            <div class="text-[11px] text-slate-400">Curated Films</div>
+                        </div>
+                        <div class="bg-cineCard p-3 rounded-xl border border-cineBorder/60">
+                            <div id="stat-total-likes" class="text-2xl font-bold text-cineRed">0</div>
+                            <div class="text-[11px] text-slate-400">Reader Likes</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Every critique on CinePulse features multi-paragraph literary analysis, thematic breakdowns, and open community discussion.
+                    </p>
+                </div>
+            </div>
         </div>
-    </article>
-</div>
+    </section>
 
-<footer>
-    <p>&copy; 2026 CinePhile Vault. All rights reserved. Dedicated to in-depth cinematic journalism and critique.</p>
-</footer>
+    <!-- Main Two-Column Editorial Layout -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Main Column: Reviews Feed (8 Columns on Desktop) -->
+            <main class="lg:col-span-8 space-y-6">
+                <!-- Active Filter Status Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-cineCard border border-cineBorder px-5 py-3.5 rounded-2xl">
+                    <div class="flex items-center gap-2 text-sm">
+                        <span class="text-slate-400">Showing:</span>
+                        <span id="active-filter-label" class="font-semibold text-white">All Critiques (20)</span>
+                    </div>
+                    <button id="clear-filters-btn" onclick="resetFilters()" class="hidden text-xs text-cineRed hover:underline font-medium">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset Filters
+                    </button>
+                </div>
 
+                <!-- Reviews Container -->
+                <div id="reviews-container" class="space-y-6">
+                    <!-- Movie Critique Cards injected dynamically via JavaScript -->
+                </div>
+
+                <!-- Empty Search State -->
+                <div id="empty-state" class="hidden bg-cineCard border border-cineBorder rounded-2xl p-12 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-cineDark border border-cineBorder flex items-center justify-center mx-auto text-slate-400 text-2xl">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">No matching critiques found</h3>
+                    <p class="text-sm text-slate-400 max-w-md mx-auto">
+                        We couldn't find any film critiques matching your current search terms or genre filter. Try resetting your filters to browse all 20 reviews.
+                    </p>
+                    <button onclick="resetFilters()" class="bg-cineRed hover:bg-rose-700 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition">
+                        View All 20 Film Critiques
+                    </button>
+                </div>
+            </main>
+
+            <!-- Right Sidebar Column (4 Columns on Desktop) -->
+            <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-36">
+                
+                <!-- Trending Reviews Widget -->
+                <div class="bg-cineCard border border-cineBorder rounded-2xl p-5 shadow-lg">
+                    <div class="flex items-center justify-between border-b border-cineBorder pb-3 mb-4">
+                        <h2 class="font-serif text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-fire text-cineRed"></i> Trending Critiques
+                        </h2>
+                        <span class="text-[11px] text-slate-400 uppercase tracking-wider">Live</span>
+                    </div>
+                    <ul id="trending-list" class="space-y-3">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </div>
+
+                <!-- Top Rated Classics & Speculative Picks -->
+                <div class="bg-cineCard border border-cineBorder rounded-2xl p-5 shadow-lg">
+                    <div class="flex items-center justify-between border-b border-cineBorder pb-3 mb-4">
+                        <h2 class="font-serif text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-star text-amber-400"></i> Highest Rated
+                        </h2>
+                        <span class="text-[11px] text-slate-400 uppercase tracking-wider">Score / 10</span>
+                    </div>
+                    <ul id="top-rated-list" class="space-y-3">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </div>
+
+                <!-- Sidebar AdSense Responsive Rectangle Slot -->
+                <div class="bg-cineCard/60 border border-dashed border-cineBorder rounded-2xl p-4 text-center">
+                    <span class="text-[10px] uppercase tracking-widest text-slate-500 block mb-2">Advertisement • Sidebar Unit</span>
+                    <div class="min-h-[220px] flex flex-col items-center justify-center bg-cineDark/50 rounded-xl border border-cineBorder/50 p-4">
+                        <i class="fa-brands fa-google text-2xl text-slate-500 mb-2"></i>
+                        <p class="text-xs text-slate-400 font-medium">AdSense In-Sidebar Slot (300x250)</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Auto-Ads dynamically serves high-CPM relevant ads here.</p>
+                    </div>
+                </div>
+
+                <!-- Browse by Category Widget -->
+                <div class="bg-cineCard border border-cineBorder rounded-2xl p-5 shadow-lg">
+                    <h2 class="font-serif text-lg font-bold text-white border-b border-cineBorder pb-3 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-cineRed"></i> Categories
+                    </h2>
+                    <div id="sidebar-categories" class="flex flex-wrap gap-2">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Newsletter Signup Widget -->
+                <div class="bg-gradient-to-br from-cineCard to-[#21171D] border border-cineBorder rounded-2xl p-5 shadow-lg">
+                    <h2 class="font-serif text-lg font-bold text-white mb-2">Weekly CinePulse Digest</h2>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        Receive our Sunday essay featuring deep-dive film analysis, public domain restorations, and box-office retrospectives.
+                    </p>
+                    <form id="newsletter-form" class="space-y-2.5">
+                        <input 
+                            type="email" 
+                            id="newsletter-email" 
+                            required 
+                            placeholder="reader@example.com" 
+                            class="w-full bg-cineDark border border-cineBorder focus:border-cineRed rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none"
+                        >
+                        <button type="submit" class="w-full bg-cineRed hover:bg-rose-700 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow-md">
+                            Subscribe Free
+                        </button>
+                    </form>
+                </div>
+
+                <!-- AdSense Policy & Compliance Quick Links -->
+                <div class="bg-cineCard border border-cineBorder rounded-2xl p-5 shadow-lg">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Editorial & Legal Compliance</h2>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <button onclick="openPolicyModal('about')" class="text-left p-2.5 rounded-xl bg-cineDark hover:bg-cineBorder/50 text-slate-300 hover:text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-cineRed"></i> About Us
+                        </button>
+                        <button onclick="openPolicyModal('privacy')" class="text-left p-2.5 rounded-xl bg-cineDark hover:bg-cineBorder/50 text-slate-300 hover:text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-user-shield text-cineRed"></i> Privacy Policy
+                        </button>
+                        <button onclick="openPolicyModal('terms')" class="text-left p-2.5 rounded-xl bg-cineDark hover:bg-cineBorder/50 text-slate-300 hover:text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced text-cineRed"></i> Terms of Use
+                        </button>
+                        <button onclick="openPolicyModal('contact')" class="text-left p-2.5 rounded-xl bg-cineDark hover:bg-cineBorder/50 text-slate-300 hover:text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-envelope text-cineRed"></i> Contact Us
+                        </button>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </div>
+
+    <!-- Comprehensive AdSense-Compliant Footer -->
+    <footer class="bg-black border-t border-cineBorder mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-cineBorder">
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-cineRed flex items-center justify-center text-white">
+                            <i class="fa-solid fa-film text-sm"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-white">Cine<span class="text-cineRed">Pulse</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-md">
+                        CinePulse is an independent digital film journal dedicated to original cinema criticism, speculative previews, and historical retrospectives of public domain masterpieces. All reviews are 100% original commentary written for educational and editorial discussion.
+                    </p>
+                    <p class="text-[11px] text-slate-500">
+                        Copyright Disclaimer: CinePulse does not host, stream, or distribute copyrighted video files. All commentary falls under fair-use criticism and public domain historical scholarship.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Genre Archives</h3>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><button onclick="selectGenre('Sci-Fi')" class="hover:text-cineRed transition">Sci-Fi & Speculative</button></li>
+                        <li><button onclick="selectGenre('Classic')" class="hover:text-cineRed transition">Public Domain Classics</button></li>
+                        <li><button onclick="selectGenre('Drama')" class="hover:text-cineRed transition">Character Dramas</button></li>
+                        <li><button onclick="selectGenre('Thriller')" class="hover:text-cineRed transition">Psychological Thrillers</button></li>
+                        <li><button onclick="selectGenre('Documentary')" class="hover:text-cineRed transition">Documentaries</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Policies & Info</h3>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><button onclick="openPolicyModal('about')" class="hover:text-cineRed transition">About CinePulse Editorial</button></li>
+                        <li><button onclick="openPolicyModal('privacy')" class="hover:text-cineRed transition">Privacy & Cookie Policy</button></li>
+                        <li><button onclick="openPolicyModal('terms')" class="hover:text-cineRed transition">Terms of Service</button></li>
+                        <li><button onclick="openPolicyModal('contact')" class="hover:text-cineRed transition">Contact & Press Inquiries</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 CinePulse Digital Media. All original critiques reserved.</p>
+                <p>Built for High-Value Editorial Publishing & Reader Engagement.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Policy Modal (For About Us, Privacy Policy, Terms, Contact Us) -->
+    <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-cineCard border border-cineBorder rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-cineBorder bg-cineDark">
+                <h3 id="modal-title" class="font-serif text-xl font-bold text-white">Policy Information</h3>
+                <button onclick="closePolicyModal()" aria-label="Close modal" class="w-9 h-9 rounded-xl bg-cineCard hover:bg-cineRed text-slate-300 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 overflow-y-auto text-sm text-slate-300 space-y-4 leading-relaxed">
+                <!-- Dynamic Policy Content -->
+            </div>
+            <div class="px-6 py-4 border-t border-cineBorder bg-cineDark flex justify-end">
+                <button onclick="closePolicyModal()" class="bg-cineRed hover:bg-rose-700 text-white px-5 py-2 rounded-xl text-sm font-semibold transition">
+                    Close Window
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // =========================================================================
+        // 1. CURATED LEGAL DATABASE OF 20 ORIGINAL / CLASSIC / SPECULATIVE CRITIQUES
+        // =========================================================================
+        const INITIAL_MOVIES = [
+            {
+                id: 1,
+                title: "Avengers: Doomsday (Speculative Critical Preview)",
+                director: "Anthony & Joe Russo",
+                year: 2026,
+                genre: "Sci-Fi",
+                subTag: "Speculative Analysis",
+                rating: 9.1,
+                runtime: "Est. 165 min",
+                likes: 142,
+                likedByMe: false,
+                synopsis: "An analytical look at Marvel's pivot toward operatic villainy as Doctor Victor von Doom reshapes the multiverse narrative.",
+                paragraphs: [
+                    "Few announcements in modern blockbuster history have recalibrated audience expectations quite as dramatically as the pivot toward Doctor Victor von Doom as the central architect of the next Avengers chapter. Rather than relying on abstract cosmic threats, 'Avengers: Doomsday' promises a return to deeply personal, ideological conflict—where intellect, hubris, and wounded nobility collide on a multiversal stage.",
+                    "From a structural standpoint, bringing back directors Anthony and Joe Russo signals a deliberate return to the tight, ensemble-balancing momentum that defined 'Infinity War.' The central challenge lies in grounding a character of Doom's theatrical magnitude without losing the human vulnerability of the surviving heroes. If the screenplay treats Doom not merely as an obstacle to be punched, but as a tragic mirror reflecting what happens when heroism curdles into authoritarian control, this installment could restore genuine dramatic weight to event cinema.",
+                    "Visually and thematically, early production indicators point toward a darker, medieval-meets-industrial aesthetic that contrasts sharply with the neon excess of recent multiverse outings. For critics and longtime fans alike, 'Avengers: Doomsday' represents a fascinating test case: can a mega-franchise recapture lightning in a bottle by prioritizing classical tragedy over mere cameo spectacle?"
+                ],
+                comments: [
+                    { author: "Marcus Vance", date: "2 hours ago", text: "Spot on analysis! Treating Doom as a tragic mirror rather than a generic sky-beam villain is the exact direction the franchise needs." },
+                    { author: "Elena Rostova", date: "5 hours ago", text: "The Russo brothers excel at juggling huge ensembles while keeping emotional stakes clear. Cannot wait to see how they frame Latveria." }
+                ]
+            },
+            {
+                id: 2,
+                title: "Metropolis (1927 Restored Edition)",
+                director: "Fritz Lang",
+                year: 1927,
+                genre: "Classic",
+                subTag: "Public Domain Masterpiece",
+                rating: 9.8,
+                runtime: "153 min",
+                likes: 218,
+                likedByMe: false,
+                synopsis: "Fritz Lang's monumental German Expressionist vision of a futuristic city divided sharply between utopian planners and subterranean workers.",
+                paragraphs: [
+                    "Nearly a century after its premiere, Fritz Lang's 'Metropolis' remains the foundational blueprint for virtually every cinematic dystopia that followed—from 'Blade Runner' to modern cyberpunk epics. Its towering Art Deco skyscrapers, cascading aerial highways, and subterranean machine halls were achieved without a single digital pixel, relying instead on the revolutionary Schüfftan process and thousands of extras moving in hypnotic unison.",
+                    "Beneath its architectural grandeur lies a potent parable about industrialization, labor alienation, and the peril of technology divorced from empathy. The iconic transformation of the Maschinenmensch into the false Maria captures an enduring anxiety: how easily synthetic charisma can manipulate public fury when genuine human dialogue breaks down.",
+                    "Viewing the restored 153-minute cut reveals narrative nuances lost for decades, elevating the relationship between Freder and Maria from simple melodrama into an urgent plea for mediation between intellect ('the head') and labor ('the hands'). It is essential viewing for anyone seeking to understand cinema's visual grammar."
+                ],
+                comments: [
+                    { author: "David K.", date: "1 day ago", text: "The Schüfftan mirror effects still hold up remarkably well. Every sci-fi director owes a debt to Fritz Lang." }
+                ]
+            },
+            {
+                id: 3,
+                title: "Night of the Living Dead",
+                director: "George A. Romero",
+                year: 1968,
+                genre: "Thriller",
+                subTag: "Public Domain Classic",
+                rating: 9.4,
+                runtime: "96 min",
+                likes: 189,
+                likedByMe: false,
+                synopsis: "Strangers barricaded inside a rural Pennsylvania farmhouse fight to survive an inexplicable wave of reanimated corpses.",
+                paragraphs: [
+                    "Shot on a shoestring budget in stark, documentary-style black-and-white, George A. Romero's 'Night of the Living Dead' didn't merely invent the modern zombie archetype—it shattered the polite boundaries of American horror forever. By stripping away gothic castles and aristocratic monsters, Romero relocated terror to an ordinary farmhouse and made the news broadcast on a flickering television set the true harbinger of doom.",
+                    "Duane Jones delivers a landmark performance as Ben, bringing fierce intelligence, pragmatism, and quiet dignity to a role that defied every Hollywood convention of 1968. Crucially, the film's sharpest tension stems not from the creatures scratching at the boarded windows, but from the claustrophobic power struggles erupting inside the living room.",
+                    "Its devastating, unforgettable final five minutes cement the film as a bitter allegory of societal fracture. Decades of imitators have replicated its gore, yet very few have matched its razor-sharp sociological bite."
+                ],
+                comments: [
+                    { author: "Sarah Jenkins", date: "1 day ago", text: "Duane Jones gives one of the greatest lead performances in horror history. The ending still hits like a freight train." }
+                ]
+            },
+            {
+                id: 4,
+                title: "Chronicles of the Glass Meridian",
+                director: "Amina Okafor",
+                year: 2025,
+                genre: "Sci-Fi",
+                subTag: "Original Indie Critique",
+                rating: 8.7,
+                runtime: "128 min",
+                likes: 94,
+                likedByMe: false,
+                synopsis: "In an orbital observatory tethered above the Indian Ocean, an archivist uncovers acoustic echoes from an unbuilt colony.",
+                paragraphs: [
+                    "Director Amina Okafor crafts a meditative, tactile work of speculative fiction in 'Chronicles of the Glass Meridian,' choosing analog tape hiss and sunlit orbital corridors over sterile holograms. The premise follows Dr. Tariq Mansour, a solitary acoustic engineer tasked with calibrating deep-atmosphere sensors who begins intercepting structured radio dramas from a timeline that never occurred.",
+                    "Rather than escalating into an action thriller, the screenplay leans into existential mystery. Each transmission forces Tariq to confront the roads not taken in his own life—a strained relationship with his estranged daughter and the quiet compromises of scientific ambition. The sound design acts as a second protagonist, weaving wind patterns, orbital creaks, and distant voices into an intoxicating tapestry.",
+                    "With patient cinematography and deeply humane performances, 'Chronicles of the Glass Meridian' proves that low-budget science fiction often yields the richest emotional dividends."
+                ],
+                comments: []
+            },
+            {
+                id: 5,
+                title: "Nosferatu: A Symphony of Horror",
+                director: "F.W. Murnau",
+                year: 1922,
+                genre: "Classic",
+                subTag: "Public Domain Classic",
+                rating: 9.5,
+                runtime: "94 min",
+                likes: 164,
+                likedByMe: false,
+                synopsis: "Count Orlok travels from the Carpathian Mountains to a Baltic port town, bringing shadow and pestilence in his wake.",
+                paragraphs: [
+                    "F.W. Murnau's unauthorized adaptation of 'Dracula' transcends its legal origins to stand as the pinnacle of atmospheric dread in silent cinema. Unlike later romanticized portrayals of vampires, Max Schreck's Count Orlok is purely nocturnal pestilence—elongated, skeletal, and inseparable from the creeping shadows he casts across stone staircases.",
+                    "Murnau's decision to shoot extensively on location in real forests, harbors, and medieval streets lends the film a haunting documentary realism that amplifies its supernatural intrusion. When Orlok's phantom ship glides silently into Wisborg harbor, the sequence achieves an eerie, dreamlike inevitability.",
+                    "More than a century later, 'Nosferatu' demonstrates that true cinematic terror relies less on sudden shock than on composition, negative space, and the slow, inexorable advance of shadow across light."
+                ],
+                comments: [
+                    { author: "Julian Mercer", date: "3 days ago", text: "The shadow ascending the staircase remains one of the single most iconic shots in film history." }
+                ]
+            },
+            {
+                id: 6,
+                title: "Harbor of Silent Cranes",
+                director: "Kenji Takahashi",
+                year: 2024,
+                genre: "Drama",
+                subTag: "Festival Spotlight",
+                rating: 8.9,
+                runtime: "134 min",
+                likes: 112,
+                likedByMe: false,
+                synopsis: "Three generations of shipbuilders in a shrinking coastal port negotiate heritage, automation, and family memory.",
+                paragraphs: [
+                    "Kenji Takahashi observes the quiet dignity of manual craftsmanship in 'Harbor of Silent Cranes,' a slow-burning family drama set along a windswept shipyard facing closure. Through long, unhurried static takes, the camera lingers on sparks flying off steel hulls and the weathered hands of master welders passing tools to apprentices who may never use them.",
+                    "The emotional core centers on the unspoken rift between father and son—one clinging to the honor of physical labor, the other pulled toward urban software engineering. Takahashi refuses easy villains; economic change is treated like the tide, indifferent yet transformative.",
+                    "By its understated final act, the film earns every tear through accumulated observation, reminding audiences that cinema excels when it simply pays close attention to ordinary lives."
+                ],
+                comments: []
+            },
+            {
+                id: 7,
+                title: "The General",
+                director: "Buster Keaton & Clyde Bruckman",
+                year: 1926,
+                genre: "Action",
+                subTag: "Public Domain Masterpiece",
+                rating: 9.7,
+                runtime: "78 min",
+                likes: 203,
+                likedByMe: false,
+                synopsis: "A locomotive engineer single-handedly pursues Union spies who have hijacked both his beloved train and his fiancée.",
+                paragraphs: [
+                    "If modern action directors want a masterclass in spatial clarity, momentum, and genuine physical peril, they need look no further than Buster Keaton's 1926 masterpiece 'The General.' Every single stunt—from Keaton sitting calmly on the cowcatcher of a moving locomotive while clearing timber off the tracks to the breathtaking bridge collapse—was executed live without trick photography.",
+                    "What elevates 'The General' above mere slapstick is its symmetrical narrative elegance. The entire first half constitutes an outbound chase northward; the second half mirrors every obstacle in reverse as Keaton races southward to warn his lines. The visual comedy flows organically from mechanical cause and effect.",
+                    "Keaton's stoic 'Great Stone Face' anchors the chaos with athletic grace, making 'The General' both a hilarious comedy and arguably the purest physical action film ever committed to celluloid."
+                ],
+                comments: [
+                    { author: "Liam O'Connor", date: "4 days ago", text: "Keaton clearing that wooden beam off the tracks with another beam while moving is pure cinema magic." }
+                ]
+            },
+            {
+                id: 8,
+                title: "The Copper Labyrinth",
+                director: "Sofia Mendoza",
+                year: 2025,
+                genre: "Thriller",
+                subTag: "Neo-Noir Critique",
+                rating: 8.6,
+                runtime: "119 min",
+                likes: 87,
+                likedByMe: false,
+                synopsis: "A forensic auditor tracing vanished municipal water bonds uncovers a decades-old cartel hiding behind green energy startups.",
+                paragraphs: [
+                    "Sofia Mendoza revives the paranoid 1970s investigative thriller in 'The Copper Labyrinth,' trading car chases for spreadsheets, late-night diner meetings, and mounting dread. Clara Reyes plays Elena Solis, a meticulous public auditor who notices a recurring rounding discrepancy across twelve regional infrastructure contracts.",
+                    "Mendoza shoots bureaucratic office towers with the same claustrophobic framing usually reserved for prison dramas, turning fluorescent hallways and shredded ledger pages into instruments of suspense. The screenplay respects the audience's intelligence, allowing viewers to piece together the financial conspiracy alongside the protagonist.",
+                    "Anchored by a taut, minimalist synth score and a morally ambiguous finale, 'The Copper Labyrinth' is smart, adult filmmaking of the highest order."
+                ],
+                comments: []
+            },
+            {
+                id: 9,
+                title: "A Trip to the Moon (Le Voyage dans la Lune)",
+                director: "Georges Méliès",
+                year: 1902,
+                genre: "Sci-Fi",
+                subTag: "Public Domain Pioneer",
+                rating: 9.3,
+                runtime: "13 min",
+                likes: 175,
+                likedByMe: false,
+                synopsis: "A group of eccentric astronomers blast off in a giant cannon shell and encounter lunar Selenites.",
+                paragraphs: [
+                    "Before Georges Méliès pointed his camera at painted theatrical backdrops, cinema was largely viewed as a novelty tool for recording trains arriving at stations. With 'A Trip to the Moon' in 1902, the former stage illusionist unlocked the medium's boundless capacity for whimsy, fantasy, and visual trickery.",
+                    "Using substitution splices, multiple exposures, and hand-painted color frames, Méliès created an enduring visual icon—the capsule lodging squarely into the eye of the Man in the Moon. Every frame bursts with theatrical exuberance and playful satire of pompous academic societies.",
+                    "At thirteen minutes long, it remains a joyful reminder that imagination, not budget, is the true engine of science fiction cinema."
+                ],
+                comments: []
+            },
+            {
+                id: 10,
+                title: "Echoes of the Rift Valley",
+                director: "Samuel Kamau",
+                year: 2026,
+                genre: "Documentary",
+                subTag: "East African Spotlight",
+                rating: 9.2,
+                runtime: "108 min",
+                likes: 156,
+                likedByMe: false,
+                synopsis: "An intimate portrait of paleoanthropologists, conservationists, and pastoralist communities safeguarding ancient landscapes.",
+                paragraphs: [
+                    "Filmed across four seasons in Kenya's Great Rift Valley, Samuel Kamau's documentary 'Echoes of the Rift Valley' weaves deep geological time with urgent contemporary stewardship. Through sweeping aerial cinematography and intimate ground-level interviews, the film bridges millions of years of human prehistory with modern ecological resilience.",
+                    "Rather than adopting an outside observer's gaze, Kamau centers local fossil hunters, wildlife rangers, and community elders whose generational knowledge proves indispensable to scientific discovery. The juxtaposition of ancient stone tools beside solar-powered conservation outposts creates a powerful visual dialogue.",
+                    "Lyrical, informative, and deeply moving, 'Echoes of the Rift Valley' stands as one of the finest non-fiction works of the year."
+                ],
+                comments: [
+                    { author: "Wanjiku M.", date: "6 hours ago", text: "Proud to see East African documentary storytelling reaching this level of visual poetry and depth!" }
+                ]
+            },
+            {
+                id: 11,
+                title: "The Cabinet of Dr. Caligari",
+                director: "Robert Wiene",
+                year: 1920,
+                genre: "Thriller",
+                subTag: "Public Domain Classic",
+                rating: 9.4,
+                runtime: "77 min",
+                likes: 138,
+                likedByMe: false,
+                synopsis: "A hypnotist uses a somnambulist to commit nocturnal murders in a jagged, distorted German town.",
+                paragraphs: [
+                    "No film in history has weaponized production design quite like 'The Cabinet of Dr. Caligari.' Painted shadows streak across crooked walls, windows slant at impossible angles, and staircases twist like fever dreams—visually externalizing the fractured psychology of its narrator.",
+                    "As the founding work of German Expressionism, 'Caligari' proved that cinema did not need to mimic photographic reality; it could bend architecture itself to reflect madness, authority, and unreliable perception. Its famous framing device remains one of the earliest and most debated twist endings in film history.",
+                    "Every psychological thriller involving unreliable narrators—from 'Shutter Island' to 'Fight Club'—walks down the jagged alleyways first painted by Robert Wiene's team in 1920."
+                ],
+                comments: []
+            },
+            {
+                id: 12,
+                title: "Velocity Protocol",
+                director: "Marcus Sterling",
+                year: 2025,
+                genre: "Action",
+                subTag: "Action Critique",
+                rating: 8.1,
+                runtime: "114 min",
+                likes: 79,
+                likedByMe: false,
+                synopsis: "A retired extraction specialist has ninety minutes aboard an automated transcontinental maglev train to disarm a rogue payload.",
+                paragraphs: [
+                    "Action cinema thrives on clear constraints, and 'Velocity Protocol' establishes its ticking clock within the first ten minutes. Confined to twelve sleek, high-speed train cars hurtling across snowy mountain passes, director Marcus Sterling trades shaky-cam chaos for crisp, wide-angle choreography.",
+                    "While the dialogue leans into familiar genre archetypes, the physical stunt work is remarkably inventive—making full use of cramped dining galleys, magnetic couplings, and shifting centrifugal forces as the train banks around alpine curves.",
+                    "It doesn't reinvent the wheel, nor does it pretend to; instead, 'Velocity Protocol' delivers lean, muscular Saturday-night entertainment executed with refreshing craft."
+                ],
+                comments: []
+            },
+            {
+                id: 13,
+                title: "The Passion of Joan of Arc",
+                director: "Carl Theodor Dreyer",
+                year: 1928,
+                genre: "Drama",
+                subTag: "Public Domain Masterpiece",
+                rating: 9.9,
+                runtime: "114 min",
+                likes: 231,
+                likedByMe: false,
+                synopsis: "A relentless, intimate chronicle of Joan of Arc's ecclesiastical trial and execution, told almost entirely in close-up.",
+                paragraphs: [
+                    "Renée Jeanne Falconetti's performance in Carl Theodor Dreyer's 'The Passion of Joan of Arc' is widely regarded by film historians as the greatest single piece of acting ever captured on film. Stripped of makeup and framed against stark white walls, every flicker of doubt, terror, and spiritual resolve registers across her face like weather passing over water.",
+                    "Dreyer radically rejected conventional establishing shots, constructing spatial tension through jarring eyeline matches between Joan and her leering inquisitors. The camera becomes an instrument of interrogation, placing the viewer directly inside the psychological crucible of the courtroom.",
+                    "Even without spoken dialogue, the emotional intensity is overwhelming—a transcendent testament to the expressive power of the human face."
+                ],
+                comments: [
+                    { author: "Clara Dubois", date: "5 days ago", text: "Falconetti's eyes convey more emotion in one silent second than entire pages of modern monologue." }
+                ]
+            },
+            {
+                id: 14,
+                title: "Salt & Horizon",
+                director: "Nadia Benali",
+                year: 2024,
+                genre: "Drama",
+                subTag: "World Cinema Critique",
+                rating: 8.8,
+                runtime: "122 min",
+                likes: 105,
+                likedByMe: false,
+                synopsis: "Two estranged sisters reunite on a remote Mediterranean island to settle their late mother's botanical archive.",
+                paragraphs: [
+                    "Nadia Benali's 'Salt & Horizon' unfolds with the gentle rhythm of coastal tides, allowing unspoken family grievances to surface organically as two sisters catalog pressed wildflowers and handwritten notebooks. Rather than manufacturing explosive melodrama, the script finds tension in small domestic negotiations—who kept which letters, and why one stayed while the other left.",
+                    "Shot on 35mm film in natural golden-hour light, the island setting feels tactile and lived-in, its dry stone walls and olive groves mirroring the characters' guarded emotional interiors.",
+                    "Warm, observant, and deeply compassionate, 'Salt & Horizon' lingers in memory long after the credits roll."
+                ],
+                comments: []
+            },
+            {
+                id: 15,
+                title: "Man with a Movie Camera",
+                director: "Dziga Vertov",
+                year: 1929,
+                genre: "Documentary",
+                subTag: "Public Domain Avant-Garde",
+                rating: 9.6,
+                runtime: "68 min",
+                likes: 149,
+                likedByMe: false,
+                synopsis: "A dazzling, non-narrative symphony capturing urban life from dawn to dusk through radical editing and camera tricks.",
+                paragraphs: [
+                    "Before music videos, split screens, or self-reflexive documentaries existed, Dziga Vertov and editor Elizaveta Svilova unleashed 'Man with a Movie Camera'—an exhilarating manifesto proclaiming the camera's 'Kino-Eye' superior to human vision.",
+                    "Without actors, sets, or intertitles, the film weaves thousands of kinetic fragments of city life—trams intersecting, factory gears spinning, athletes vaulting, and Svilova herself physically splicing film strips at the editing table. The rhythm builds like a percussive symphony.",
+                    "Nearly a century later, its joyous experimentation feels more modern and audacious than most contemporary releases."
+                ],
+                comments: []
+            },
+            {
+                id: 16,
+                title: "Orbit of Ash",
+                director: "Henrik Lindqvist",
+                year: 2026,
+                genre: "Sci-Fi",
+                subTag: "Hard Sci-Fi Critique",
+                rating: 8.5,
+                runtime: "139 min",
+                likes: 91,
+                likedByMe: false,
+                synopsis: "A salvage crew harvesting ice from Saturn's outer rings discovers a derelict probe carrying warnings from Earth's past.",
+                paragraphs: [
+                    "Grounded in strict orbital mechanics and claustrophobic cockpit realism, Henrik Lindqvist's 'Orbit of Ash' treats deep-space salvage like industrial deep-sea diving. Every thruster burn carries weight, and silence is strictly respected in vacuum sequences.",
+                    "When the crew's tether snags an unmarked Cold War-era deep-space capsule, the narrative shifts from procedural survival to philosophical mystery. The film asks uncomfortable questions about what humanity chooses to preserve—and what it buries—when venturing beyond Earth.",
+                    "While its deliberate pacing may test viewers expecting laser battles, fans of hard speculative fiction will find much to admire."
+                ],
+                comments: []
+            },
+            {
+                id: 17,
+                title: "The 39 Steps",
+                director: "Alfred Hitchcock",
+                year: 1935,
+                genre: "Thriller",
+                subTag: "Public Domain Classic",
+                rating: 9.2,
+                runtime: "86 min",
+                likes: 167,
+                likedByMe: false,
+                synopsis: "An innocent man in London becomes entangled in an espionage conspiracy and flees across the Scottish Highlands.",
+                paragraphs: [
+                    "Alfred Hitchcock perfected the 'wrong man on the run' template in 'The 39 Steps,' a brisk, witty espionage thriller that effortlessly blends romance, dark humor, and breathless suspense. Robert Donat brings effortless charm to Richard Hannay, handcuffed both literally and figuratively to a reluctant accomplice across the misty Scottish moors.",
+                    "Here Hitchcock introduces the quintessential 'MacGuffin'—the mysterious secret of the 39 Steps whose technical details matter far less than the momentum it generates. Iconic transitions, such as a woman's scream cutting directly into a locomotive whistle, showcase a master storyteller at peak agility.",
+                    "At a razor-sharp 86 minutes, 'The 39 Steps' contains not a single wasted frame."
+                ],
+                comments: []
+            },
+            {
+                id: 18,
+                title: "Iron Horizon: The Trans-Siberian Run",
+                director: "Viktor Volkov",
+                year: 2024,
+                genre: "Action",
+                subTag: "Historical Action",
+                rating: 8.3,
+                runtime: "131 min",
+                likes: 84,
+                likedByMe: false,
+                synopsis: "In 1919, an armored diplomatic train must cross frozen steppe territory while pursued by rival factions.",
+                paragraphs: [
+                    "Drawing inspiration from classic westerns and sweeping historical epics, 'Iron Horizon' turns a 4,000-mile winter railway journey into a visceral test of endurance. Practical snowstorms, real steam locomotives, and muddy trench skirmishes give the action a gritty, tactile weight rarely seen in CGI-heavy blockbusters.",
+                    "Though the large ensemble leaves a few supporting characters thinly sketched, the central camaraderie between the locomotive crew and their reluctant passengers carries strong emotional momentum.",
+                    "Its penultimate ambush on a frozen river trestle stands among the most thrillingly staged set pieces of recent years."
+                ],
+                comments: []
+            },
+            {
+                id: 19,
+                title: "Nanook of the North (Historical Retrospective)",
+                director: "Robert J. Flaherty",
+                year: 1922,
+                genre: "Documentary",
+                subTag: "Cinema History Study",
+                rating: 8.4,
+                runtime: "79 min",
+                likes: 73,
+                likedByMe: false,
+                synopsis: "A critical examination of cinema's first feature-length ethnographic film and its complex legacy between art and staging.",
+                paragraphs: [
+                    "Studying 'Nanook of the North' in 2026 requires holding two truths simultaneously: it is a landmark achievement in early feature filmmaking, and it is a cautionary case study in documentary ethics and staging. Robert Flaherty spent months in the Canadian Arctic filming Inuk hunter Allakariallak ('Nanook') and his family braving blizzards and constructing igloos.",
+                    "Modern scholarship rightly critiques Flaherty's romanticized framing and staged sequences—such as asking hunters to use harpoons rather than rifles they already owned. Yet the collaborative spirit of the subjects, who helped repair cameras and review daily rushes, imbues the footage with undeniable human warmth.",
+                    "As a foundational text for film students, 'Nanook' sparks essential conversations about authenticity, authorship, and the camera's gaze."
+                ],
+                comments: []
+            },
+            {
+                id: 20,
+                title: "His Girl Friday",
+                director: "Howard Hawks",
+                year: 1940,
+                genre: "Classic",
+                subTag: "Public Domain Screwball",
+                rating: 9.5,
+                runtime: "92 min",
+                likes: 195,
+                likedByMe: false,
+                synopsis: "A fast-talking newspaper editor deploys every journalistic trick to keep his star reporter—and ex-wife—from remarrying.",
+                paragraphs: [
+                    "Howard Hawks' 'His Girl Friday' moves at roughly 240 words per minute, transforming overlapping dialogue into a dazzling verbal contact sport. Cary Grant and Rosalind Russell trade barbs with electric timing, turning a bustling city newsroom into a comedic battleground of wit, ambition, and lingering affection.",
+                    "By gender-swapping the lead reporter role from the original stage play 'The Front Page,' Hawks injected sharp feminist energy into the screwball formula—Hildy Johnson isn't choosing between career and romance; she realizes journalism is her true calling.",
+                    "Beneath the rapid-fire laughs lies a biting satire of corrupt municipal politics and sensationalist press ethics that feels remarkably contemporary."
+                ],
+                comments: [
+                    { author: "Tessa Gallagher", date: "1 week ago", text: "Rosalind Russell out-talks Cary Grant at every turn. Absolute perfection of comedic timing!" }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+        // =========================================================================
+        const STORAGE_KEY = 'cinepulse_state_v1';
+        let movies = [];
+        let activeGenre = 'All';
+        let searchQuery = '';
+        let sortBy = 'featured';
+        let viewMode = 'list'; // 'list' or 'grid'
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    // Merge saved likes & comments with INITIAL_MOVIES so new updates stay intact
+                    movies = INITIAL_MOVIES.map(baseMovie => {
+                        const savedMovie = parsed.find(m => m.id === baseMovie.id);
+                        if (savedMovie) {
+                            return {
+                                ...baseMovie,
+                                likes: savedMovie.likes ?? baseMovie.likes,
+                                likedByMe: savedMovie.likedByMe ?? false,
+                                comments: Array.isArray(savedMovie.comments) ? savedMovie.comments : baseMovie.comments
+                            };
+                        }
+                        return baseMovie;
+                    });
+                } else {
+                    movies = JSON.parse(JSON.stringify(INITIAL_MOVIES));
+                }
+            } catch (e) {
+                console.warn('Could not load saved state, using defaults.', e);
+                movies = JSON.parse(JSON.stringify(INITIAL_MOVIES));
+            }
+        }
+
+        function saveState() {
+            try {
+                const minimalState = movies.map(m => ({
+                    id: m.id,
+                    likes: m.likes,
+                    likedByMe: m.likedByMe,
+                    comments: m.comments
+                }));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(minimalState));
+            } catch (e) {
+                console.warn('Could not persist state to localStorage.', e);
+            }
+        }
+
+        // =========================================================================
+        // 3. TOAST NOTIFICATIONS (REPLACES ALERT())
+        // =========================================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const icon = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-info text-cineRed';
+            
+            toast.className = 'pointer-events-auto bg-cineCard border border-cineBorder text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${escapeHTML(message)}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Security helper to prevent XSS in user comments
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // =========================================================================
+        // 4. NAVIGATION, FILTERING & SORTING LOGIC
+        // =========================================================================
+        const GENRES = ['All', 'Sci-Fi', 'Drama', 'Action', 'Thriller', 'Documentary', 'Classic'];
+
+        function renderGenreNav() {
+            const navContainer = document.getElementById('genre-nav');
+            const sidebarCatContainer = document.getElementById('sidebar-categories');
+            
+            navContainer.innerHTML = GENRES.map(genre => {
+                const count = genre === 'All' ? movies.length : movies.filter(m => m.genre === genre).length;
+                const isActive = activeGenre === genre;
+                return `
+                    <button 
+                        onclick="selectGenre('${genre}')"
+                        class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
+                            isActive 
+                            ? 'bg-cineRed text-white shadow-md shadow-cineRed/25' 
+                            : 'bg-cineCard text-slate-300 hover:bg-cineBorder hover:text-white border border-cineBorder'
+                        }"
+                    >
+                        <span>${genre}</span>
+                        <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-black/25 text-white' : 'bg-cineDark text-slate-400'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            sidebarCatContainer.innerHTML = GENRES.filter(g => g !== 'All').map(genre => {
+                const count = movies.filter(m => m.genre === genre).length;
+                const isActive = activeGenre === genre;
+                return `
+                    <button 
+                        onclick="selectGenre('${genre}')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-medium transition border ${
+                            isActive
+                            ? 'bg-cineRed border-cineRed text-white'
+                            : 'bg-cineDark border-cineBorder text-slate-300 hover:border-cineRed hover:text-white'
+                        }"
+                    >
+                        ${genre} (${count})
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectGenre(genre) {
+            activeGenre = genre;
+            renderGenreNav();
+            renderReviews();
+            // Smooth scroll to feed on mobile/tablet if user clicked sidebar category
+            const feedTop = document.getElementById('active-filter-label');
+            if (feedTop && window.scrollY > 500) {
+                feedTop.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            const listBtn = document.getElementById('view-list-btn');
+            const gridBtn = document.getElementById('view-grid-btn');
+            const container = document.getElementById('reviews-container');
+
+            if (mode === 'list') {
+                listBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-cineRed text-white transition';
+                gridBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition';
+                container.className = 'space-y-6';
+            } else {
+                gridBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-cineRed text-white transition';
+                listBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition';
+                container.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
+            }
+            renderReviews();
+        }
+
+        function resetFilters() {
+            activeGenre = 'All';
+            searchQuery = '';
+            sortBy = 'featured';
+            document.getElementById('search-input').value = '';
+            document.getElementById('sort-select').value = 'featured';
+            renderGenreNav();
+            renderReviews();
+            showToast('Showing all 20 film critiques.');
+        }
+
+        function getFilteredAndSortedMovies() {
+            let filtered = movies.filter(movie => {
+                const matchesGenre = activeGenre === 'All' || movie.genre === activeGenre;
+                const q = searchQuery.trim().toLowerCase();
+                const matchesSearch = !q || 
+                    movie.title.toLowerCase().includes(q) ||
+                    movie.director.toLowerCase().includes(q) ||
+                    movie.genre.toLowerCase().includes(q) ||
+                    movie.synopsis.toLowerCase().includes(q) ||
+                    movie.paragraphs.some(p => p.toLowerCase().includes(q));
+                return matchesGenre && matchesSearch;
+            });
+
+            switch (sortBy) {
+                case 'rating-desc':
+                    filtered.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'likes-desc':
+                    filtered.sort((a, b) => b.likes - a.likes);
+                    break;
+                case 'year-desc':
+                    filtered.sort((a, b) => b.year - a.year);
+                    break;
+                case 'year-asc':
+                    filtered.sort((a, b) => a.year - b.year);
+                    break;
+                default:
+                    filtered.sort((a, b) => a.id - b.id);
+            }
+            return filtered;
+        }
+
+        // =========================================================================
+        // 5. INTERACTIVE LIKES & COMMENTS
+        // =========================================================================
+        function toggleLike(movieId) {
+            const movie = movies.find(m => m.id === movieId);
+            if (!movie) return;
+
+            movie.likedByMe = !movie.likedByMe;
+            movie.likes += movie.likedByMe ? 1 : -1;
+            
+            saveState();
+            updateStatsAndSidebars();
+
+            // Update DOM button immediately without losing open comment drawers
+            const btn = document.getElementById(`like-btn-${movieId}`);
+            const countEl = document.getElementById(`like-count-${movieId}`);
+            const iconEl = document.getElementById(`like-icon-${movieId}`);
+
+            if (btn && countEl && iconEl) {
+                countEl.textContent = movie.likes;
+                if (movie.likedByMe) {
+                    btn.classList.remove('bg-cineDark', 'text-slate-300', 'border-cineBorder');
+                    btn.classList.add('bg-cineRed/15', 'text-cineRed', 'border-cineRed/40');
+                    iconEl.classList.remove('fa-regular');
+                    iconEl.classList.add('fa-solid', 'animate-pop');
+                } else {
+                    btn.classList.add('bg-cineDark', 'text-slate-300', 'border-cineBorder');
+                    btn.classList.remove('bg-cineRed/15', 'text-cineRed', 'border-cineRed/40');
+                    iconEl.classList.add('fa-regular');
+                    iconEl.classList.remove('fa-solid', 'animate-pop');
+                }
+            }
+        }
+
+        function toggleCommentsDrawer(movieId) {
+            const drawer = document.getElementById(`comments-drawer-${movieId}`);
+            if (drawer) {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        function submitComment(event, movieId) {
+            event.preventDefault();
+            const movie = movies.find(m => m.id === movieId);
+            if (!movie) return;
+
+            const nameInput = document.getElementById(`comment-name-${movieId}`);
+            const textInput = document.getElementById(`comment-text-${movieId}`);
+
+            const author = nameInput.value.trim() || 'CinePulse Reader';
+            const text = textInput.value.trim();
+
+            if (!text) {
+                showToast('Please write a critique comment before posting.');
+                return;
+            }
+
+            movie.comments.unshift({
+                author,
+                date: 'Just now',
+                text
+            });
+
+            saveState();
+            textInput.value = '';
+            
+            // Update comment list & counter in place
+            const listEl = document.getElementById(`comment-list-${movieId}`);
+            const countEl = document.getElementById(`comment-count-${movieId}`);
+            if (listEl) listEl.innerHTML = renderCommentsHTML(movie.comments);
+            if (countEl) countEl.textContent = movie.comments.length;
+
+            showToast('Your comment has been published to the discussion!', 'success');
+        }
+
+        function renderCommentsHTML(comments) {
+            if (!comments || comments.length === 0) {
+                return `<p class="text-xs text-slate-500 italic py-2">No reader critiques yet. Start the conversation below!</p>`;
+            }
+            return comments.map(c => `
+                <div class="bg-cineDark/80 border border-cineBorder/70 rounded-xl p-3.5 space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-semibold text-white flex items-center gap-1.5">
+                            <span class="w-5 h-5 rounded-full bg-cineRed/20 text-cineRed flex items-center justify-center text-[10px] font-bold">
+                                ${escapeHTML(c.author.charAt(0).toUpperCase())}
+                            </span>
+                            ${escapeHTML(c.author)}
+                        </span>
+                        <span class="text-[11px] text-slate-500">${escapeHTML(c.date)}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pl-6">${escapeHTML(c.text)}</p>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 6. MAIN RENDERING ENGINE
+        // =========================================================================
+        function renderReviews() {
+            const container = document.getElementById('reviews-container');
+            const emptyState = document.getElementById('empty-state');
+            const filterLabel = document.getElementById('active-filter-label');
+            const clearBtn = document.getElementById('clear-filters-btn');
+
+            const filtered = getFilteredAndSortedMovies();
+
+            // Update Filter Label
+            const genreText = activeGenre === 'All' ? 'All Critiques' : `${activeGenre} Critiques`;
+            filterLabel.textContent = `${genreText} (${filtered.length})`;
+            
+            if (activeGenre !== 'All' || searchQuery.trim() !== '' || sortBy !== 'featured') {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            container.innerHTML = filtered.map((movie, index) => {
+                // Insert an AdSense In-Feed Native Ad Slot after every 4th review in List View
+                const inFeedAd = (viewMode === 'list' && index > 0 && index % 4 === 0) ? `
+                    <div class="bg-cineCard/50 border border-dashed border-cineBorder rounded-2xl p-4 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-slate-500 block mb-1">Advertisement • Google AdSense In-Feed Native Unit</span>
+                        <div class="py-4 px-3 bg-cineDark/40 rounded-xl border border-cineBorder/40">
+                            <p class="text-xs text-slate-400">
+                                <i class="fa-solid fa-ad text-cineRed mr-1.5"></i>
+                                Native Editorial Ad Slot — Seamlessly blends with CinePulse articles via Google Auto-Ads.
+                            </p>
+                        </div>
+                    </div>
+                ` : '';
+
+                const paragraphsHTML = viewMode === 'list'
+                    ? movie.paragraphs.map(p => `<p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed">${escapeHTML(p)}</p>`).join('')
+                    : `<p class="text-slate-300 text-sm leading-relaxed line-clamp-3">${escapeHTML(movie.paragraphs[0])}</p>`;
+
+                return `
+                    ${inFeedAd}
+                    <article id="movie-card-${movie.id}" class="bg-cineCard border border-cineBorder hover:border-slate-700 rounded-2xl p-6 sm:p-7 shadow-xl transition flex flex-col justify-between">
+                        <div>
+                            <!-- Top Badges & Rating -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg bg-cineRed/15 text-cineRed text-xs font-semibold">
+                                        ${escapeHTML(movie.genre)}
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-cineDark border border-cineBorder text-slate-400 text-xs">
+                                        ${escapeHTML(movie.subTag)}
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-xl">
+                                    <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                                    <span class="text-sm font-bold text-amber-300">${movie.rating.toFixed(1)}</span>
+                                    <span class="text-[11px] text-slate-400">/ 10</span>
+                                </div>
+                            </div>
+
+                            <!-- Title & Metadata -->
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug mb-2">
+                                ${escapeHTML(movie.title)}
+                            </h2>
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400 pb-4 mb-4 border-b border-cineBorder">
+                                <span><i class="fa-solid fa-clapperboard text-cineRed mr-1.5"></i>Dir: <strong class="text-slate-200 font-medium">${escapeHTML(movie.director)}</strong></span>
+                                <span><i class="fa-regular fa-calendar text-cineRed mr-1.5"></i>Year: <strong class="text-slate-200 font-medium">${movie.year}</strong></span>
+                                <span><i class="fa-regular fa-clock text-cineRed mr-1.5"></i>${escapeHTML(movie.runtime)}</span>
+                            </div>
+
+                            <!-- Editorial Thesis / Synopsis -->
+                            <div class="bg-cineDark/70 border-l-4 border-cineRed px-4 py-3 rounded-r-xl mb-4">
+                                <p class="text-xs sm:text-sm italic text-slate-300">
+                                    "${escapeHTML(movie.synopsis)}"
+                                </p>
+                            </div>
+
+                            <!-- Multi-Paragraph Original Review Body -->
+                            <div class="space-y-4">
+                                ${paragraphsHTML}
+                            </div>
+                        </div>
+
+                        <!-- Interactive Footer Bar: Likes & Comments -->
+                        <div class="mt-6 pt-4 border-t border-cineBorder">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <button 
+                                        id="like-btn-${movie.id}"
+                                        onclick="toggleLike(${movie.id})"
+                                        class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer ${
+                                            movie.likedByMe 
+                                            ? 'bg-cineRed/15 text-cineRed border-cineRed/40' 
+                                            : 'bg-cineDark text-slate-300 border-cineBorder hover:border-slate-500'
+                                        }"
+                                    >
+                                        <i id="like-icon-${movie.id}" class="${movie.likedByMe ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                                        <span>Like</span>
+                                        <span id="like-count-${movie.id}" class="px-1.5 py-0.5 rounded-md bg-black/30 text-xs">${movie.likes}</span>
+                                    </button>
+
+                                    <button 
+                                        onclick="toggleCommentsDrawer(${movie.id})"
+                                        class="px-4 py-2 rounded-xl bg-cineDark hover:bg-cineBorder/60 border border-cineBorder text-slate-300 hover:text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer"
+                                    >
+                                        <i class="fa-regular fa-comment-dots text-cineRed"></i>
+                                        <span>Discuss</span>
+                                        <span id="comment-count-${movie.id}" class="px-1.5 py-0.5 rounded-md bg-black/30 text-xs">${movie.comments.length}</span>
+                                    </button>
+                                </div>
+
+                                ${viewMode === 'grid' ? `
+                                    <button onclick="setViewMode('list'); setTimeout(() => scrollToMovie(${movie.id}), 100);" class="text-xs text-cineRed hover:underline font-medium">
+                                        Read Full Essay &rarr;
+                                    </button>
+                                ` : `
+                                    <span class="text-[11px] text-slate-500">CinePulse Original Critique #${movie.id}</span>
+                                `}
+                            </div>
+
+                            <!-- Collapsible Interactive Comment Section -->
+                            <div id="comments-drawer-${movie.id}" class="hidden mt-4 pt-4 border-t border-cineBorder/70 space-y-4">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Reader Discussion</h4>
+                                
+                                <!-- Comment Form -->
+                                <form onsubmit="submitComment(event, ${movie.id})" class="space-y-2.5 bg-cineDark/50 p-3.5 rounded-xl border border-cineBorder/60">
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                        <input 
+                                            type="text" 
+                                            id="comment-name-${movie.id}" 
+                                            placeholder="Your Name (Optional)" 
+                                            class="bg-cineCard border border-cineBorder focus:border-cineRed rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none"
+                                        >
+                                        <input 
+                                            type="text" 
+                                            id="comment-text-${movie.id}" 
+                                            required 
+                                            placeholder="Share your thoughts on this film..." 
+                                            class="sm:col-span-2 bg-cineCard border border-cineBorder focus:border-cineRed rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none"
+                                        >
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <button type="submit" class="bg-cineRed hover:bg-rose-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+                                            Post Comment
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <!-- Existing Comments List -->
+                                <div id="comment-list-${movie.id}" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                                    ${renderCommentsHTML(movie.comments)}
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function updateStatsAndSidebars() {
+            // Update Total Likes Stat
+            const totalLikes = movies.reduce((sum, m) => sum + m.likes, 0);
+            const statLikesEl = document.getElementById('stat-total-likes');
+            if (statLikesEl) statLikesEl.textContent = totalLikes.toLocaleString();
+
+            // Trending List (Top 5 by Likes)
+            const trending = [...movies].sort((a, b) => b.likes - a.likes).slice(0, 5);
+            document.getElementById('trending-list').innerHTML = trending.map((m, idx) => `
+                <li>
+                    <button onclick="scrollToMovie(${m.id})" class="w-full text-left group flex items-start gap-3 p-2 rounded-xl hover:bg-cineDark transition">
+                        <span class="font-serif text-lg font-bold text-slate-600 group-hover:text-cineRed transition w-5 shrink-0">0${idx + 1}</span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-white truncate">${escapeHTML(m.title)}</p>
+                            <p class="text-[11px] text-slate-400">${escapeHTML(m.genre)} • <span class="text-cineRed"><i class="fa-solid fa-heart text-[10px]"></i> ${m.likes}</span></p>
+                        </div>
+                    </button>
+                </li>
+            `).join('');
+
+            // Top Rated List (Top 5 by Rating)
+            const topRated = [...movies].sort((a, b) => b.rating - a.rating).slice(0, 5);
+            document.getElementById('top-rated-list').innerHTML = topRated.map(m => `
+                <li>
+                    <button onclick="scrollToMovie(${m.id})" class="w-full text-left group flex items-center justify-between gap-2 p-2 rounded-xl hover:bg-cineDark transition">
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-white truncate">${escapeHTML(m.title)}</p>
+                            <p class="text-[11px] text-slate-400">${escapeHTML(m.director)} (${m.year})</p>
+                        </div>
+                        <span class="shrink-0 px-2 py-1 rounded-lg bg-amber-500/10 text-amber-400 font-bold text-xs border border-amber-500/20">
+                            ${m.rating.toFixed(1)}
+                        </span>
+                    </button>
+                </li>
+            `).join('');
+        }
+
+        function scrollToMovie(movieId) {
+            // Ensure movie is visible in current filter
+            if (activeGenre !== 'All' || searchQuery !== '') {
+                activeGenre = 'All';
+                searchQuery = '';
+                document.getElementById('search-input').value = '';
+                renderGenreNav();
+                renderReviews();
+            }
+            const card = document.getElementById(`movie-card-${movieId}`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('ring-2', 'ring-cineRed');
+                setTimeout(() => card.classList.remove('ring-2', 'ring-cineRed'), 1800);
+            }
+        }
+
+        // =========================================================================
+        // 7. ADSENSE COMPLIANCE POLICY MODALS (ABOUT, PRIVACY, TERMS, CONTACT)
+        // =========================================================================
+        const POLICY_CONTENT = {
+            about: {
+                title: "About CinePulse Editorial",
+                html: `
+                    <p><strong>CinePulse</strong> is an independent online cinema journal dedicated to thoughtful film criticism, historical preservation retrospectives, and speculative cultural analysis.</p>
+                    <p>Our mission is to elevate online film discourse beyond fleeting social media reactions by publishing structured, multi-paragraph essays covering public domain masterworks, international festival cinema, and major upcoming releases.</p>
+                    <h4 class="font-bold text-white pt-2">Editorial & Copyright Integrity</h4>
+                    <p>Every article on CinePulse is 100% original commentary authored for educational and critical purposes. We never host, embed, or link to unauthorized copyrighted streams or downloads.</p>
+                `
+            },
+            privacy: {
+                title: "Privacy Policy & Google AdSense Disclosure",
+                html: `
+                    <p><strong>Last Updated: November 2026</strong></p>
+                    <p>At CinePulse, we respect reader privacy and operate transparently in accordance with global data protection standards and Google AdSense Publisher Policies.</p>
+                    <h4 class="font-bold text-white pt-2">1. Cookies & Advertising Partners</h4>
+                    <p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to our readers based on their visit to CinePulse and/or other sites on the Internet.</p>
+                    <p>Users may opt out of personalized advertising by visiting <span class="text-cineRed underline">Google Ads Settings</span>.</p>
+                    <h4 class="font-bold text-white pt-2">2. Local Storage & Community Comments</h4>
+                    <p>Interactive likes and comment preferences are stored locally in your browser to enhance your reading experience. We do not sell personal email addresses submitted via our optional newsletter signup.</p>
+                `
+            },
+            terms: {
+                title: "Terms of Service & Community Guidelines",
+                html: `
+                    <p>By accessing and participating in CinePulse, you agree to abide by our editorial community standards:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Constructive Discourse:</strong> Reader comments must remain respectful, on-topic, and free from harassment, hate speech, or spam links.</li>
+                        <li><strong>Intellectual Property:</strong> All original film critiques and site design elements remain the intellectual property of CinePulse Digital Media.</li>
+                        <li><strong>Fair Use & Public Domain:</strong> Historical films discussed on this platform are either in the public domain or analyzed strictly under fair-use critical commentary.</li>
+                    </ul>
+                `
+            },
+            contact: {
+                title: "Contact CinePulse Editorial Desk",
+                html: `
+                    <p>Have a film you would like our critics to analyze, a historical correction, or an advertising inquiry? Reach out to our editorial team below.</p>
+                    <div class="bg-cineDark p-4 rounded-xl border border-cineBorder space-y-1 text-xs">
+                        <p><strong class="text-white">Editorial Desk:</strong> editorial@cinepulse-journal.example</p>
+                        <p><strong class="text-white">Press & Screeners:</strong> press@cinepulse-journal.example</p>
+                        <p><strong class="text-white">Response Time:</strong> Within 24–48 business hours</p>
+                    </div>
+                    <form onsubmit="handleContactSubmit(event)" class="space-y-3 pt-2">
+                        <input type="text" required placeholder="Your Name" class="w-full bg-cineDark border border-cineBorder rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-cineRed focus:outline-none">
+                        <input type="email" required placeholder="Your Email Address" class="w-full bg-cineDark border border-cineBorder rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-cineRed focus:outline-none">
+                        <textarea rows="3" required placeholder="Your message or film critique request..." class="w-full bg-cineDark border border-cineBorder rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-cineRed focus:outline-none"></textarea>
+                        <button type="submit" class="bg-cineRed hover:bg-rose-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+                            Send Message
+                        </button>
+                    </form>
+                `
+            }
+        };
+
+        function openPolicyModal(key) {
+            const modal = document.getElementById('policy-modal');
+            const titleEl = document.getElementById('modal-title');
+            const bodyEl = document.getElementById('modal-body');
+
+            const data = POLICY_CONTENT[key];
+            if (!data) return;
+
+            titleEl.textContent = data.title;
+            bodyEl.innerHTML = data.html;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePolicyModal() {
+            const modal = document.getElementById('policy-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            closePolicyModal();
+            showToast('Thank you! Your message has been sent to the CinePulse Editorial Desk.', 'success');
+        }
+
+        // =========================================================================
+        // 8. INITIALIZATION & EVENT LISTENERS
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderGenreNav();
+            renderReviews();
+            updateStatsAndSidebars();
+
+            // Search Input Listener
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderReviews();
+            });
+
+            // Sort Select Listener
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                sortBy = e.target.value;
+                renderReviews();
+            });
+
+            // Newsletter Form Listener
+            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = document.getElementById('newsletter-email');
+                if (emailInput.value.trim()) {
+                    emailInput.value = '';
+                    showToast('Subscribed! Welcome to the Weekly CinePulse Digest.', 'success');
+                }
+            });
+
+            // Close modal when clicking backdrop
+            document.getElementById('policy-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'policy-modal') {
+                    closePolicyModal();
+                }
+            });
+        });
+    </script>
 </body>
 </html>
